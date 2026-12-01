@@ -395,6 +395,13 @@ tiles=function(){var q=($("q").value||"").trim().toLowerCase(),h="";TILES.forEac
 $("q").oninput=tiles;
 $("pib").onclick=function(){if(typeof piUser!="undefined"&&piUser){toast(X("أنت داخل بحساب @","You are signed in as @")+piUser);return}if(!window.Pi){toast(T("needPi"));return}try{Pi.authenticate(["username"],function(){}).then(function(a){piUser=a.user.username;piLabel();toast(X("أهلاً @","Welcome @")+piUser)}).catch(function(){toast(X("تعذر تسجيل الدخول، حاول تاني","Sign-in failed, try again"))})}catch(e){toast(X("تعذر تسجيل الدخول، حاول تاني","Sign-in failed, try again"))}};
 css.textContent+=".bar{height:8px;border-radius:6px;background:#dbeaea;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal)}.hint{font-size:.72rem;color:var(--muted);align-self:center}.photo img{width:100%;height:100%;object-fit:cover;border-radius:16px}.ad .th{overflow:hidden}.ad .th img{width:100%;height:100%;object-fit:cover}.phb{display:block;border:1px dashed var(--teal);color:var(--teal-d);border-radius:12px;padding:11px;text-align:center;margin-bottom:8px;cursor:pointer}.phimg{width:96px;height:96px;object-fit:cover;border-radius:12px;display:block;margin-bottom:6px}.frm .phv .chip{margin-bottom:6px}";
+
+// ---------- v10b: sign out
+{var sr=document.querySelector("#hh .srow");if(sr){var bar=document.createElement("div");bar.id="pbar";bar.style.cssText="margin-top:8px;display:none;align-items:center;justify-content:space-between;gap:8px;background:#ffffff26;border-radius:14px;padding:6px 12px;font-size:.84rem";bar.innerHTML='<span id="pbt"></span><button id="pout" style="border:0;background:#fff;color:#c62828;border-radius:12px;padding:7px 14px;font-weight:800;font-size:.84rem">'+X("تسجيل الخروج","Sign out")+'</button>';sr.parentNode.insertBefore(bar,sr.nextSibling);
+var old=piLabel;piLabel=function(){old();var on=typeof piUser!="undefined"&&piUser;bar.style.display=on?"flex":"none";document.getElementById("pout").textContent=X("تسجيل الخروج","Sign out");document.getElementById("pbt").textContent=on?X("داخل بحساب @","Signed in as @")+piUser:""};
+document.getElementById("pout").onclick=function(){piUser=null;piLabel();toast(X("تم تسجيل الخروج","Signed out"))};
+}
+}
 tiles();inner();
 })();
 </script></body></html>
