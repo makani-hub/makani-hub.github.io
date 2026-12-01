@@ -402,6 +402,16 @@ var old=piLabel;piLabel=function(){old();var on=typeof piUser!="undefined"&&piUs
 document.getElementById("pout").onclick=function(){piUser=null;piLabel();toast(X("تم تسجيل الخروج","Signed out"))};
 }
 }
+
+// ---------- v10c: Pi sign-in gate (client side)
+var _in2=inner,lastPi=null;
+function gateOpen(s){return !s||s=="emergency"}
+function signed(){return typeof piUser!="undefined"&&!!piUser}
+inner=function(){var s=location.hash.slice(1);if(gateOpen(s)||signed()){_in2();return}
+ document.getElementById("hh").classList.add("hide");document.getElementById("bh").classList.remove("hide");document.getElementById("home").classList.add("hide");var inn=document.getElementById("inner");inn.classList.remove("hide");
+ inn.innerHTML='<div class="card" style="text-align:center;padding:24px 16px"><div style="font-size:2.4rem">🔒</div><h2 style="margin:8px 0">'+X("سجل دخولك بـ Pi الأول","Sign in with Pi first")+'</h2><div class="note" style="text-align:start">'+X("الخدمات للمستخدمين اللي دخلوا بحساب Pi بس. اضغط الزرار وأكد من Pi. لو الزرار ما اشتغلش، افتح مكاني من Pi Browser على موبايلك.","Services are for signed-in Pi users only. Tap the button and confirm in Pi. If it does not work, open Makani from Pi Browser on your phone.")+'</div><button class="go" id="gatebtn" style="border:0;width:100%;padding:13px;font-size:1rem">π '+X("دخول بـ Pi","Sign in with Pi")+'</button><div style="margin-top:14px;font-size:.8rem;color:var(--muted)">'+X("أرقام الطوارئ متاحة من غير تسجيل.","Emergency numbers stay available without signing in.")+'</div></div>';
+ window.scrollTo(0,0);var gb=document.getElementById("gatebtn");if(gb)gb.onclick=function(){document.getElementById("pib").click()}};
+var _pl=piLabel;piLabel=function(){_pl();var n=signed()?piUser:null;if(n!==lastPi){lastPi=n;if(!gateOpen(location.hash.slice(1)))inner()}};
 tiles();inner();
 })();
 </script></body></html>
